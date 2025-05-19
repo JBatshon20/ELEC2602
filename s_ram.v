@@ -1,4 +1,4 @@
-module ram (
+module s_ram (
     input clk,                         // Clock signal
     input [5:0] addr,              	 	// 6-bit address (64 locations)
     input [7:0] data_in,               // Data input (for write)
