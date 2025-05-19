@@ -20,7 +20,7 @@ module xor_to_memory (
     );
 
     // Instantiate RAM
-    simple_ram ram (
+    s_ram ram_xor (
         .clk(clk),
         .address(store_address),
         .data_in(xor_result),
