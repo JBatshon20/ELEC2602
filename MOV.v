@@ -1,9 +1,9 @@
 module mov_instruction(
     input clk,
     input [2:0] r_des,
-	 input [2:0] r_in
+    input [2:0] r_in
     input [15:0] r_data,
-    input mov_enable,
+    input mov_en,
     output reg [15:0] r_out
 );
 
@@ -11,7 +11,7 @@ module mov_instruction(
     reg [15:0] registers [0:7];
 
     always @(posedge clk) begin
-        if (mov_enable) begin
+        if (mov_en) begin
             registers[r_des] <= r_data;
         end
     end
