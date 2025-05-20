@@ -5,24 +5,24 @@ module isa (
     input [7:0] mem_data_in,         // Data from memory (for LOAD)
     output reg [5:0] mem_addr,       // Memory address to read from
     output reg mem_read,             // Memory read control signal
-    output [7:0] reg_out0,           // Outputs for observing register values
-    output [7:0] reg_out1,
-    output [7:0] reg_out2,
-    output [7:0] reg_out3,
-    output [7:0] reg_out4,
-    output [7:0] reg_out5,
-    output [7:0] reg_out6,
-    output [7:0] reg_out7
+    output [15:0] reg_out0,           // Outputs for observing register values
+    output [15:0] reg_out1,
+    output [15:0] reg_out2,
+    output [15:0] reg_out3,
+    output [15:0] reg_out4,
+    output [15:0] reg_out5,
+    output [15:0] reg_out6,
+    output [15:0] reg_out7
 );
 
     // Register file: 8 registers of 8 bits each
-    reg [7:0] regs [0:7];
+    reg [15:0] regs [0:7];
 
     // Extract instruction fields
-    wire [1:0] opcode = inst[13:12];   // Top 4 bits: opcode
-    wire [2:0] dest   = inst[11:9];    // Next 3 bits: destination register
-    wire [2:0] source = inst[8:6];     // Next 3 bits: source register
-    wire [5:0] addr   = inst[5:0];     // Last 6 bits: memory address (for LOAD)
+    wire [1:0] opcode = inst[0:1];   // Top 4 bits: opcode
+    wire [2:0] dest   = inst[5:7];    // Next 3 bits: destination register
+    wire [2:0] source = inst[2:4];     // Next 3 bits: source register
+    wire [5:0] addr   = inst[8:13];     // Last 6 bits: memory address (for LOAD)
 
     always @(posedge clk or posedge rst) begin
         if (rst) begin
