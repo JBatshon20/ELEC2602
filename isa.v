@@ -1,7 +1,7 @@
 module isa (
     input clk,                       // Clock signal
     input rst,                 	    // Reset signal
-    input [13:0] inst,    			    // 16-bit instruction input
+    input [15:0] inst,    			    // 16-bit instruction input
     input [7:0] mem_data_in,         // Data from memory (for LOAD)
     output reg [5:0] mem_addr,       // Memory address to read from
     output reg mem_read,             // Memory read control signal
@@ -15,14 +15,15 @@ module isa (
     output [15:0] reg_out7
 );
 
-    // Register file: 8 registers of 8 bits each
+    // Register file: 16 registers of 8 bits each
     reg [15:0] regs [0:7];
 
     // Extract instruction fields
-    wire [1:0] opcode = inst[0:1];   // Top 4 bits: opcode
+    wire [1:0] opcode = inst[0:1];   // First 2 bits: opcode
     wire [2:0] dest   = inst[5:7];    // Next 3 bits: destination register
     wire [2:0] source = inst[2:4];     // Next 3 bits: source register
-    wire [5:0] addr   = inst[8:13];     // Last 6 bits: memory address (for LOAD)
+    wire [5:0] addr   = inst[8:13];     // Next 6 bits: memory address (for LOAD)
+                                        // Last 2 bits: unused
 
     always @(posedge clk or posedge rst) begin
         if (rst) begin
