@@ -1,7 +1,7 @@
 module load_instruction(
     input clk,
     input [2:0] r_in,
-    input [7:0] mem_adr,
+    input [5:0] mem_adr,
     input load_en,
     output reg [15:0] r_out
 );
@@ -11,7 +11,7 @@ module load_instruction(
 
     always @(posedge clk) begin
         if (load_en) begin
-            registers[r_in] <= {16'b0, mem_adr};
+            registers[r_in] <= {10'b0, mem_adr};
         end
     end
 
