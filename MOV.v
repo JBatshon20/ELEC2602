@@ -1,10 +1,10 @@
 module mov_instruction(
     input clk,
-    input [2:0] r_des,
-    input [2:0] r_in
-    input [15:0] r_data,
+    input [2:0] r_dest,
+    input [2:0] r_source
+    input [15:0] data_in,
     input mov_en,
-    output reg [15:0] r_out
+    output reg [15:0] data_out
 );
 
     // Registers (8 x 16-bit)
@@ -12,10 +12,10 @@ module mov_instruction(
 
     always @(posedge clk) begin
         if (mov_en) begin
-            registers[r_des] <= r_data;
+            registers[r_dest] <= data_in;
         end
     end
 
-    assign r_out = registers[r_des];
+    assign data_out = registers[r_dest];
 
 endmodule
