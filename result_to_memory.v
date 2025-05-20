@@ -4,7 +4,7 @@ module result_to_memory (
     //input [7:0] reg_a,           // First operand
    // input [7:0] reg_b,           // Second operand
     input [5:0] store_address,   // Memory address to store result
-    input trigger,               // Control signal to execute XOR + store
+ //   input trigger,               // Control signal to execute XOR + store
     output [7:0] ram_data_out    // For observation
 );
 
@@ -23,7 +23,7 @@ module result_to_memory (
     );
 
     // Control write signal
-	always @(posedge clk or negedge rst) begin
+/*	always @(posedge clk or negedge rst) begin
 	if (~rst) begin
             write_en <= 0;
             read_en <= 0;
@@ -32,5 +32,5 @@ module result_to_memory (
             read_en <= 0;
         end
     end
-
+*/
 endmodule
