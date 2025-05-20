@@ -68,6 +68,7 @@
                     mem_addr <= addr;
                     mem_data_out <= regs[source];
                     mem_write <= 1;
+                end
                 default: ;
             endcase
         end
