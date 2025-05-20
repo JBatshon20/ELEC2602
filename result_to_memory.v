@@ -1,37 +1,30 @@
-module add_to_memory (
-	 input clk,
-    input reset,
-    input [7:0] reg_a,           // First operand
-    input [7:0] reg_b,           // Second operand
+module result_to_memory (
+    input clk,
+    input rst,
+    //input [7:0] reg_a,           // First operand
+   // input [7:0] reg_b,           // Second operand
     input [5:0] store_address,   // Memory address to store result
     input trigger,               // Control signal to execute XOR + store
     output [7:0] ram_data_out    // For observation
 );
 
- wire [7:0] add_result;
+    wire [7:0] result;
     reg write_en;
     reg read_en;
 
-    // Instantiate the XOR unit
-    add_unit add1 (
-        .a(reg_a),
-        .b(reg_b),
-        .result(add_result)
-    );
-
     // Instantiate RAM
-    s_ram ram_add (
+    s_ram ram_result (
         .clk(clk),
         .address(store_address),
-        .data_in(add_result),
+        .data_in(result),
         .read_en(read_en),
         .write_en(write_en),
         .data_out(ram_data_out)
     );
 
     // Control write signal
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+	always @(posedge clk or negedge rst) begin
+	if (~rst) begin
             write_en <= 0;
             read_en <= 0;
         end else begin
