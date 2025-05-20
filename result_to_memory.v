@@ -1,3 +1,4 @@
+/*
 module result_to_memory (
     input clk,
     input rst,
@@ -23,7 +24,7 @@ module result_to_memory (
     );
 
     // Control write signal
-/*	always @(posedge clk or negedge rst) begin
+	always @(posedge clk or negedge rst) begin
 	if (~rst) begin
             write_en <= 0;
             read_en <= 0;
@@ -32,5 +33,6 @@ module result_to_memory (
             read_en <= 0;
         end
     end
-*/
+
 endmodule
+*/
