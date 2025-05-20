@@ -4,8 +4,8 @@ module p_cunts (
 	output reg [7:0] pc,
 );
 	
-	   always @(posedge clk or posedge rst) begin
-        if (reset) begin
+	always @(posedge clk or negedge rst) begin
+		if (~rst) begin
             pc <= 8'b00000000;   // Start at address 0
         end else begin
             pc <= pc + 1;        // Increment each clock cycle
