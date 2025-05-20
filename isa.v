@@ -1,4 +1,4 @@
-module isa (
+    module isa (
     input clk,
     input rst,
     input [15:0] inst,
@@ -16,13 +16,14 @@ module isa (
     output [15:0] reg_out6,
     output [15:0] reg_out7
 );
-
+    // 8 x 16 bit registers
     reg [15:0] regs [0:7];
 
-    wire [1:0] opcode = inst[15:14];
-    wire [2:0] source = inst[13:11];
-    wire [2:0] dest   = inst[10:8];
-    wire [5:0] addr   = inst[7:2];
+    wire [2:0] opcode = inst[15:13];
+    wire [2:0] source = inst[12:10];
+    wire [2:0] dest   = inst[9:7];
+    wire [5:0] addr   = inst[6:1];
+    
 
     reg [15:0] alu_result;
 
@@ -41,28 +42,32 @@ module isa (
             alu_result <= 0;
 
             case (opcode)
-                2'b00: begin // LOAD
+                3'b000: begin // LOAD
                     mem_addr <= addr;
                     mem_read <= 1;
                     regs[dest] <= mem_data_in;
                 end
-                2'b01: begin // MOVE
+                3'b001: begin // MOVE
                     regs[dest] <= regs[source];
                 end
-                2'b10: begin // ADD
+                3'b010: begin // ADD
                     alu_result <= regs[dest] + regs[source];
                     regs[dest] <= alu_result;
                     mem_addr <= addr;
                     mem_data_out <= alu_result;
                     mem_write <= 1;
                 end
-                2'b11: begin // XOR
+                3'b011: begin // XOR
                     alu_result <= regs[dest] ^ regs[source];
                     regs[dest] <= alu_result;
                     mem_addr <= addr;
                     mem_data_out <= alu_result;
                     mem_write <= 1;
                 end
+                3'b100: begin // STORE
+                    mem_addr <= addr;
+                    mem_data_out <= regs[source];
+                    mem_write <= 1;
                 default: ;
             endcase
         end
