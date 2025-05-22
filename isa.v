@@ -23,9 +23,8 @@
     wire [2:0] dest = inst[12:10];
     wire [2:0] source = inst[9:7];
     wire [5:0] addr   = inst[6:1];
-    
-
-    reg [15:0] alu_result;
+	 
+    //reg [15:0] alu_result; //discarded
 
     always @(posedge clk or negedge rst) begin
         if (!rst) begin
@@ -39,27 +38,28 @@
             mem_read <= 0;
             mem_write <= 0;
             mem_data_out <= 0;
-            alu_result <= 0;
+            //alu_result <= 0;
 
             case (opcode)
                 3'b000: begin // LOAD
                     mem_addr <= addr;
                     mem_read <= 1;
+						  mem_write <= 0;
                     regs[dest] <= mem_data_in;
                 end
                 3'b001: begin // MOVE
                     regs[dest] <= regs[source];
                 end
                 3'b010: begin // ADD
-                    alu_result <= regs[dest] + regs[source];
-                    regs[dest] <= alu_result;
+                    regs[dest] <= regs[dest] + regs[source];
+                    //regs[dest] <= alu_result;
                     //mem_addr <= addr;
                     //mem_data_out <= alu_result;
                     //mem_write <= 1;
                 end
                 3'b011: begin // XOR
-                    alu_result <= regs[dest] ^ regs[source];
-                    regs[dest] <= alu_result;
+                    regs[dest] <= regs[dest] ^ regs[source];
+                    //regs[dest] <= alu_result;
                     //mem_addr <= addr;
                     //mem_data_out <= alu_result;
                     //mem_write <= 1;
@@ -68,6 +68,7 @@
                     mem_addr <= addr;
                     mem_data_out <= regs[source];
                     mem_write <= 1;
+						  mem_read <= 0;
                 end
                 default: ;
             endcase

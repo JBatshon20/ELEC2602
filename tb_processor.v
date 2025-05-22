@@ -38,6 +38,8 @@ module tb_processor;
 		  .reg_out6(reg_out6),
 		  .reg_out7(reg_out7)
     );
+	 
+	 
 
     // Clock generation
     always #5 clk = ~clk;
@@ -59,20 +61,29 @@ module tb_processor;
         // ========== Test Program ==========
         // LOAD R1, 0x0A
 		  mem_data_in = 16'h5A; // Value from memory
+		  
         inst = {3'b000, 3'b000, 3'b000, 7'b0000000};  // opcode=000, dest=R0
          
         #10;
+		  // STORE
+		  inst = {3'b100, 3'b000, 3'b000, 7'b0000000}; 
+		  
+		  #10
+		  // LOAD
+		  inst = {3'b000, 3'b001, 3'b000, 7'b0000000};
+		  
+		  #10
 
         // MOVE R2, R1
-        inst = {3'b001, 3'b001, 3'b000, 7'b0000000};  // opcode=001, R1 <- R0
+        inst = {3'b001, 3'b010, 3'b001, 7'b0000000};  // opcode=001, R1 <- R0
         #10;
 
         // ADD R3, R2
-        inst = {3'b010, 3'b000, 3'b001, 7'b0000000};  // R0 = R0 + R1
+        inst = {3'b010, 3'b010, 3'b001, 7'b0000000};  // R0 = R0 + R1
         #10;
 
         // XOR R4, R3
-        inst = {3'b011, 3'b000, 3'b001, 7'b0000000};  // R0 = R1 ^ R0
+        inst = {3'b011, 3'b010, 3'b001, 7'b0000000};  // R0 = R1 ^ R0
         #10;
 
         // Add more instructions as needed...
