@@ -1,11 +1,11 @@
-// Top level build for instantiation*
+// Top level module build for instantiation*
 module toplevel(
 	input clk,
 	input rst,
 	input [3:0] sel,
 	output [15:0] reg_val,
-	output [63:0] p_cunt
-);
+	output [63:0] p_cunt,
+	);
 	
     isa balls (
 		.clk(clk),
@@ -47,7 +47,7 @@ module toplevel(
 		.reg6(reg_out6),
 		.reg7(reg_out7),
 		.sel(sel),
-		.value(val),
+		.value(val), //Register value readed, will be place in HEX Decoder to display on FPGA (I haven't complete those module yet).
 	);
 	
 	p_cunt cunt(
@@ -55,6 +55,6 @@ module toplevel(
 		.rst(rst),
 		.pc(p_cunt)
 	);
-		
+
 		
 	 
