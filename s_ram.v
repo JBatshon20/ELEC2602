@@ -14,9 +14,10 @@ module s_ram (
         if (write_en) begin
             memory[addr] <= data_in;        // Write to memory on clock edge
         end
-        if (read_en) begin
+        else if (read_en) begin
             data_out <= memory[addr];       // Read from memory on clock edge
         end
-    end
+        else
+        
 
 endmodule

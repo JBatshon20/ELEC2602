@@ -7,8 +7,8 @@ module tb_processor;
     reg [15:0] inst;
     wire [5:0] mem_addr;
     wire mem_read;
-    wire [7:0] mem_data_out;
-    reg [7:0] mem_data_in;
+    wire [15:0] mem_data_out;
+    reg [15:0] mem_data_in;
     wire mem_write;
 	 wire [15:0] reg_out0;
 	 wire [15:0] reg_out1;
@@ -47,31 +47,32 @@ module tb_processor;
         //$dumpfile("isa_test.vcd");
         //$dumpvars(0, tb_simple_cpu);
 
-        clk = 0;
-        rst = 1;
+        clk = 1;
+        rst = 0;
         inst = 16'b0;
-        mem_data_in = 8'b0;
+        mem_data_in = 16'b0;
 
         // Reset pulse
         #10;
-        rst = 0;
+        rst = 1;
 
         // ========== Test Program ==========
         // LOAD R1, 0x0A
-        inst = {4'b0001, 3'b001, 3'b000, 6'b000000};  // opcode=0001, dest=R1
-        mem_data_in = 8'h5A; // Value from memory
+		  mem_data_in = 16'h5A; // Value from memory
+        inst = {3'b000, 3'b000, 3'b000, 7'b0000000};  // opcode=000, dest=R0
+         
         #10;
 
         // MOVE R2, R1
-        inst = {4'b0010, 3'b010, 3'b001, 6'b000000};  // opcode=0010, R2 <- R1
+        inst = {3'b001, 3'b001, 3'b000, 7'b0000000};  // opcode=001, R1 <- R0
         #10;
 
         // ADD R3, R2
-        inst = {4'b0011, 3'b011, 3'b010, 6'b000000};  // R3 = R3 + R2
+        inst = {3'b010, 3'b000, 3'b001, 7'b0000000};  // R0 = R0 + R1
         #10;
 
         // XOR R4, R3
-        inst = {4'b0100, 3'b100, 3'b011, 6'b000000};  // R4 = R4 ^ R3
+        inst = {3'b011, 3'b000, 3'b001, 7'b0000000};  // R0 = R1 ^ R0
         #10;
 
         // Add more instructions as needed...

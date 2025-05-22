@@ -20,15 +20,15 @@
     reg [15:0] regs [0:7];
 
     wire [2:0] opcode = inst[15:13];
-    wire [2:0] source = inst[12:10];
-    wire [2:0] dest   = inst[9:7];
+    wire [2:0] dest = inst[12:10];
+    wire [2:0] source = inst[9:7];
     wire [5:0] addr   = inst[6:1];
     
 
     reg [15:0] alu_result;
 
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or negedge rst) begin
+        if (!rst) begin
             regs[0] <= 0; regs[1] <= 0; regs[2] <= 0; regs[3] <= 0;
             regs[4] <= 0; regs[5] <= 0; regs[6] <= 0; regs[7] <= 0;
             mem_read <= 0;
@@ -53,16 +53,16 @@
                 3'b010: begin // ADD
                     alu_result <= regs[dest] + regs[source];
                     regs[dest] <= alu_result;
-                    mem_addr <= addr;
-                    mem_data_out <= alu_result;
-                    mem_write <= 1;
+                    //mem_addr <= addr;
+                    //mem_data_out <= alu_result;
+                    //mem_write <= 1;
                 end
                 3'b011: begin // XOR
                     alu_result <= regs[dest] ^ regs[source];
                     regs[dest] <= alu_result;
-                    mem_addr <= addr;
-                    mem_data_out <= alu_result;
-                    mem_write <= 1;
+                    //mem_addr <= addr;
+                    //mem_data_out <= alu_result;
+                    //mem_write <= 1;
                 end
                 3'b100: begin // STORE
                     mem_addr <= addr;
