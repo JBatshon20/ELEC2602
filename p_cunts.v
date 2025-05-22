@@ -1,8 +1,4 @@
-module p_cunts (
-	input clk,
-	input rst,
-	output reg [7:0] pc,
-);
+module p_cunts (input clk, input rst, output reg [7:0] pc);
 	
 	always @(posedge clk or negedge rst) begin
 		if (~rst) begin
