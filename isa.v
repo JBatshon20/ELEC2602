@@ -38,7 +38,7 @@
             mem_read <= 0;
             mem_write <= 0;
             mem_data_out <= 0;
-            //alu_result <= 0;
+            
 
             case (opcode)
                 3'b000: begin // LOAD
@@ -70,11 +70,16 @@
                     mem_write <= 1;
 						  mem_read <= 0;
                 end
+                3'b101: begin // LOADI: zero‐extend 10-bit immediate (1024 in decimnal)
+                    regs[dest] <= {6'b0, inst[9:0]};
+                end
                 default: ;
             endcase
         end
     end
 
+	 
+	 
     assign reg_out0 = regs[0];
     assign reg_out1 = regs[1];
     assign reg_out2 = regs[2];

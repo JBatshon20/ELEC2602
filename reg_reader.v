@@ -12,7 +12,7 @@ module reg_reader (
     output reg [15:0] value   // the selected register’s contents
 );
 
-    always @* begin
+    always @(*) begin
         case (sel)
             3'd0: value = reg0;
             3'd1: value = reg1;
