@@ -14,7 +14,7 @@ module s_ram (
 	 
    always @(negedge clk) begin
       if (write_en) begin
-			memory[addr] <= data_in;				// Write to memory on clock edge
+	      memory[addr] <= data_in;				// Write to memory on negative clock edge
       end
 	end
 	
