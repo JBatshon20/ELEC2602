@@ -11,7 +11,7 @@ module tb_processor;
 
     // Wires for memory interface
     wire [5:0] mem_addr;
-    wire mem_read, mem_write;
+    wire mem_write;
     wire [15:0] mem_data_out;
     wire [15:0] mem_data_in;
 
@@ -41,7 +41,8 @@ module tb_processor;
         .clk(clk),
         .addr(mem_addr),
         .data_in(mem_data_out),
-        .read_en(mem_read),
+		  .inst(inst),
+        //.read_en(mem_read),
         .write_en(mem_write),
         .data_out(mem_data_in)
     );
@@ -53,7 +54,7 @@ module tb_processor;
         .inst(inst),
         .mem_data_in(mem_data_in),
         .mem_addr(mem_addr),
-        .mem_read(mem_read),
+        //.mem_read(mem_read),
         .mem_write(mem_write),
         .mem_data_out(mem_data_out),
         .reg_out0(reg_out0),

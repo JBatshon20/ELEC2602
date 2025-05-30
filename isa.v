@@ -4,7 +4,6 @@
     input [15:0] inst,
     input [15:0] mem_data_in,
     output reg [5:0] mem_addr,
-    output reg mem_read,
     output reg mem_write,
     output reg [15:0] mem_data_out,
     output [15:0] reg_out0,
@@ -30,22 +29,21 @@
         if (!rst) begin
             regs[0] <= 0; regs[1] <= 0; regs[2] <= 0; regs[3] <= 0;
             regs[4] <= 0; regs[5] <= 0; regs[6] <= 0; regs[7] <= 0;
-            mem_read <= 0;
+            //mem_read <= 0;
             mem_write <= 0;
             mem_addr <= 0;
             mem_data_out <= 0;
         end else begin
-            mem_read <= 0;
+            //mem_read <= 0;
             mem_write <= 0;
             mem_data_out <= 0;
             
 
             case (opcode)
                 3'b000: begin // LOAD
-                    mem_addr <= addr;
-                    mem_read <= 1;
-						  mem_write <= 0;
-                    regs[dest] <= mem_data_in;
+                    //if(mem_read) begin
+							regs[dest] <= mem_data_in;
+							//end
                 end
                 3'b001: begin // MOVE
                     regs[dest] <= regs[source];
@@ -66,18 +64,24 @@
                 end
                 3'b100: begin // STORE
                     mem_addr <= addr;
-                    mem_data_out <= regs[source];
                     mem_write <= 1;
-						  mem_read <= 0;
+						  //mem_read <= 0;
+						  mem_data_out <= regs[source];
                 end
                 3'b101: begin // LOADI: zero‐extend 10-bit immediate (1024 in decimnal)
                     regs[dest] <= {6'b0, inst[9:0]};
                 end
+					 3'b110: begin // Shift left
+						  regs[dest] <= regs[dest] << 1;
+					 end
+					 3'b111: begin // Shift right
+						  regs[dest] <= regs[dest] >> 1;
+					 end
                 default: ;
             endcase
         end
     end
-
+	
 	 
 	 
     assign reg_out0 = regs[0];

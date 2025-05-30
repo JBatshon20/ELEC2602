@@ -2,7 +2,8 @@ module toplevel(
     input clk,
     input rst,
     input [2:0] sel,
-    output [15:0] val
+    output [15:0] val,
+	 output [5:0] pc
 );
     // Register outputs
     wire [15:0] reg_out0, reg_out1, reg_out2, reg_out3;
@@ -10,7 +11,7 @@ module toplevel(
 
     // Program counter
     wire [5:0] p_cunt;
-
+	 assign pc = p_cunt;
     // Instruction from OP_memory
     wire [15:0] inst;
 
@@ -39,7 +40,6 @@ module toplevel(
         .inst(inst),
         .mem_data_in(mem_data_in),
         .mem_addr(mem_addr),
-        .mem_read(mem_read),
         .mem_write(mem_write),
         .mem_data_out(mem_data_out),
         .reg_out0(reg_out0),
@@ -57,7 +57,8 @@ module toplevel(
         .clk(clk),
         .addr(mem_addr),
         .data_in(mem_data_out),
-        .read_en(mem_read),
+		  .inst(inst),
+        //.read_en(mem_read),
         .write_en(mem_write),
         .data_out(mem_data_in)
     );
